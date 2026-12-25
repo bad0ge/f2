@@ -25,6 +25,7 @@
     selectedChapters: new Set([1, 2, 3, 4, 5]),
     bankShowAllAnswers: false,
     bankRevealedIds: new Set(),
+    bankVisibleLimit: 50,
     session: null,
     lastResult: null,
     reviewFilter: "all",
@@ -895,11 +896,23 @@
     if (items.length === 0) {
       listEl.innerHTML = "";
       emptyEl.hidden = false;
+      $("bank-pagination").hidden = true;
       return;
     }
 
     emptyEl.hidden = true;
-    listEl.innerHTML = items
+    const visibleItems = items.slice(0, state.bankVisibleLimit);
+    const remaining = items.length - visibleItems.length;
+    const pagEl = $("bank-pagination");
+    if (remaining > 0) {
+      pagEl.hidden = false;
+      $("btn-bank-load-more").textContent = `Xem thêm ${Math.min(50, remaining)} câu (còn ${remaining} câu)`;
+      $("btn-bank-show-all").textContent = `Hiện tất cả ${items.length} câu`;
+    } else {
+      pagEl.hidden = true;
+    }
+
+    listEl.innerHTML = visibleItems
       .map((q) => {
         const ch = getChapterById(q.chapter);
         const revealed = state.bankShowAllAnswers || state.bankRevealedIds.has(q.id);
@@ -1236,21 +1249,45 @@
     });
 
     // Bank controls
-    $("bank-search").addEventListener("input", renderBankList);
+    $("bank-search").addEventListener("input", () => {
+      state.bankVisibleLimit = 50;
+      renderBankList();
+    });
     $("btn-clear-search").addEventListener("click", () => {
       $("bank-search").value = "";
+      state.bankVisibleLimit = 50;
       renderBankList();
       $("bank-search").focus();
     });
-    $("bank-chapter-filter").addEventListener("change", renderBankList);
-    $("bank-diff-filter").addEventListener("change", renderBankList);
-    $("bank-status-filter").addEventListener("change", renderBankList);
+    $("bank-chapter-filter").addEventListener("change", () => {
+      state.bankVisibleLimit = 50;
+      renderBankList();
+    });
+    $("bank-diff-filter").addEventListener("change", () => {
+      state.bankVisibleLimit = 50;
+      renderBankList();
+    });
+    $("bank-status-filter").addEventListener("change", () => {
+      state.bankVisibleLimit = 50;
+      renderBankList();
+    });
+
+    $("btn-bank-load-more").addEventListener("click", () => {
+      state.bankVisibleLimit += 50;
+      renderBankList();
+    });
+
+    $("btn-bank-show-all").addEventListener("click", () => {
+      state.bankVisibleLimit = state.bank.questions.length;
+      renderBankList();
+    });
 
     $("btn-reset-bank-filters").addEventListener("click", () => {
       $("bank-search").value = "";
       $("bank-chapter-filter").value = "all";
       $("bank-diff-filter").value = "all";
       $("bank-status-filter").value = "all";
+      state.bankVisibleLimit = 50;
       renderBankList();
     });
 

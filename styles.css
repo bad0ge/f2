@@ -1608,6 +1608,15 @@ input[type="radio"] {
   margin-top: 12px;
 }
 
+.bank-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
 /* ==========================================================================
    Workspace 3: History & Progress
    ========================================================================== */

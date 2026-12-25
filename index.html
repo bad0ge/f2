@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>An toàn Game | Phòng luyện đề trắc nghiệm 5 chương</title>
-  <meta name="description" content="Ứng dụng web luyện tập và thi thử trắc nghiệm học phần An toàn Game, tổng hợp 300 câu hỏi kèm giải thích bám sát 5 chương lý thuyết.">
+  <meta name="description" content="Ứng dụng web luyện tập và thi thử trắc nghiệm học phần An toàn Game, tổng hợp 600 câu hỏi kèm giải thích bám sát 5 chương lý thuyết.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -147,8 +147,9 @@
                     <option value="10">10 câu (Ôn nhanh)</option>
                     <option value="20">20 câu (Tiêu chuẩn)</option>
                     <option value="30" selected>30 câu (Luyện tập vừa)</option>
-                    <option value="60">60 câu (Trọn 1 chương)</option>
+                    <option value="60">60 câu (Đề thi tổng hợp)</option>
                     <option value="100">100 câu (Tổng ôn lớn)</option>
+                    <option value="120">120 câu (Trọn 1 chương)</option>
                     <option value="all">Tất cả câu phù hợp</option>
                   </select>
                 </div>
@@ -444,6 +445,11 @@
         </div>
 
         <div id="bank-list" class="bank-list"></div>
+
+        <div id="bank-pagination" class="bank-pagination" hidden>
+          <button type="button" id="btn-bank-load-more" class="btn btn-secondary">Xem thêm 50 câu</button>
+          <button type="button" id="btn-bank-show-all" class="btn btn-ghost">Hiện tất cả</button>
+        </div>
       </section>
 
       <!-- Workspace 3: History & Mistake Bank -->

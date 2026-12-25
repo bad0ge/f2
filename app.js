@@ -467,7 +467,9 @@
     card.style.animation = "";
 
     $("q-chapter-code").textContent = ch ? ch.code : `CH.0${q.chapter}`;
-    $("q-section-label").textContent = q.section;
+    const sectionEl = $("q-section-label");
+    sectionEl.textContent = q.section;
+    sectionEl.hidden = s.mode === "exam";
 
     const diffEl = $("q-diff-label");
     diffEl.textContent = DIFF_LABELS[q.difficulty] || q.difficulty;
